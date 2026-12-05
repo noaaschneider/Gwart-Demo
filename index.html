@@ -3,76 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GWART</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<title>GWART Mascot Animations</title>
 <style>
-  :root { --line: #7ef0a2; --dim: #3f7a57; --bg: #0b0f0d; --panel: #111815; }
+  :root { --bg:#14171c; --panel:#1d222a; --line:#2c333d; --text:#d7dde4; --muted:#8a96a3; --accent:#6bff9c; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--line);
-         font-family: 'Silkscreen', ui-monospace, Menlo, monospace; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
-  h1 { font-size: 22px; letter-spacing: 2px; margin: 0 0 24px; text-transform: uppercase; }
-  h2 { font-size: 13px; letter-spacing: 2px; color: var(--dim); margin: 40px 0 14px; text-transform: uppercase; }
-  .stage { background: var(--panel); border: 2px solid var(--dim); padding: 28px 20px 20px; text-align: center; }
-  #hero { width: min(380px, 100%); margin: 0 auto; }
-  #label { margin-top: 14px; font-size: 16px; min-height: 22px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
-  button { font: inherit; font-size: 13px; color: var(--line); background: transparent;
-           border: 2px solid var(--dim); padding: 8px 14px; cursor: pointer; }
-  button:hover { border-color: var(--line); }
-  button[aria-pressed="true"] { background: var(--line); color: var(--bg); border-color: var(--line); }
-  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .colors { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;
-            margin-top: 18px; font-size: 12px; color: var(--dim); }
-  .swatch { width: 26px; height: 26px; padding: 0; border: 2px solid var(--dim); }
-  .swatch[aria-pressed="true"] { border-color: #fff; outline: 2px solid #fff; outline-offset: 2px; }
-  .colors input[type=color] { width: 34px; height: 30px; padding: 0; border: 2px solid var(--dim);
-                              background: transparent; cursor: pointer; }
-  .tour { margin-top: 14px; font-size: 12px; color: var(--dim); }
-  .tour input { accent-color: var(--line); }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .cell { background: var(--panel); border: 2px solid #1e2b25; padding: 14px 10px 10px; text-align: center; font-size: 11px; }
-  .cell div { margin-bottom: 8px; }
-  @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; display:grid; gap:20px; }
+  h1 { font-size:18px; margin:0; letter-spacing:.08em; }
+  h2 { font-size:13px; margin:0 0 12px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+  .bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; }
+  button { font:inherit; color:var(--text); background:#262c35; border:1px solid var(--line); border-radius:6px; padding:7px 12px; cursor:pointer; }
+  button:hover { border-color:#4a5563; }
+  button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+  .status { color:var(--muted); font-size:12px; }
+  .looks { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:20px; }
+  @media (max-width: 900px) { .looks { grid-template-columns: 1fr; } }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .stage { border-radius:8px; padding:28px; }
+  .stage > div { max-width: 424px; margin: 0 auto; }
+  #pocketStage { background:#c4cfa1; }
+  #creamStage { background:#0b130f; }
+  .logo-row { display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:20px; align-items:start; }
+  @media (max-width: 760px) { .logo-row { grid-template-columns:1fr; } }
+  .logo-stage { background:#0b0e12; }
+  .logo-word { max-width: 340px; margin: 0 auto; }
+  .logo-icon { max-width: 240px; margin: 0 auto; border-radius: 22.37%; overflow: hidden;
+               box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+  .icon-area { display:grid; gap:16px; }
+  .home { background:linear-gradient(160deg,#3b4a5c,#202833); display:grid; gap:16px; }
+  .icon-sizes { display:flex; flex-wrap:wrap; gap:36px; align-items:flex-end; justify-content:center; }
+  .icon-sizes figure { margin:0; text-align:center; color:#c9d1da; font-size:11px; }
+  .icon-sizes img { display:block; margin:0 auto 8px; border-radius:22.37%; box-shadow:0 4px 10px rgba(0,0,0,.35); }
+  .side { display:grid; gap:8px; align-content:start; }
 </style>
 </head>
 <body>
 <main>
   <h1>GWART</h1>
-
-  <div class="stage">
-    <div id="hero"></div>
-    <div id="label">Idle</div>
-    <div class="controls" id="controls"></div>
-    <div class="colors" id="colors"><span>Color</span></div>
-    <label class="tour"><input type="checkbox" id="tour"> Auto-cycle through states</label>
+  <div class="bar">
+    <div class="btns" id="states"></div>
+    <span class="status" id="status"></span>
+  </div>
+  <div class="bar">
+    <span class="status">Button slot</span>
+    <div class="btns" id="hats"></div>
+  </div>
+  <div class="looks">
+    <section>
+      <h2>Retro</h2>
+      <div class="stage" id="pocketStage"><div id="pocket"></div></div>
+    </section>
+    <section>
+      <h2>Detailed</h2>
+      <div class="stage" id="creamStage"><div id="cream"></div></div>
+    </section>
   </div>
 
-  <h2>Idle loops</h2>
-  <div class="grid" id="grid"></div>
+  <section>
+    <h2>Logo + name</h2>
+    <div class="logo-row">
+      <div class="stage logo-stage"><div id="logoWord" class="logo-word"></div></div>
+      <div class="side">
+        <span class="status">Look</span>
+        <div class="btns" data-look-for="word">
+          <button data-look="retro" aria-pressed="true">Retro</button>
+          <button data-look="detailed" aria-pressed="false">Detailed</button>
+        </div>
+        <span class="status">Wears the hat picked above.</span>
+        <span class="status">Export</span>
+        <div class="btns">
+          <button id="wordDl16">PNG (16×)</button>
+          <button id="wordDl32">PNG (32×)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>App icon · square</h2>
+    <div class="logo-row">
+      <div class="icon-area">
+        <div class="stage logo-stage"><div id="logoIcon" class="logo-icon"></div></div>
+        <div class="stage home">
+          <span class="status">On a home screen</span>
+          <div class="icon-sizes" id="iconSizes"></div>
+        </div>
+      </div>
+      <div class="side">
+        <span class="status">Look</span>
+        <div class="btns" data-look-for="icon">
+          <button data-look="retro" aria-pressed="true">Retro</button>
+          <button data-look="detailed" aria-pressed="false">Detailed</button>
+        </div>
+        <span class="status">Wears the hat picked above. The preview is rounded the way iOS shows it; the exported PNG stays square, since the phone rounds it.</span>
+        <span class="status">Export</span>
+        <div class="btns">
+          <button id="iconDl16">PNG (16×)</button>
+          <button id="iconDl32">PNG (32×)</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script>
 /*
- * PixelMascot — retro computer mascot, traced pixel-for-pixel from the
- * reference sheet (44x31 art pixels per pose).
+ * GWART pixel mascot — animated, in two fixed looks
+ * ===========================================================================
  *
- * The body never moves. Each state holds its reference pose and loops a small
- * idle animation in the eyes and mouth only. Switching states blends the
- * eyes and mouth from one pose to the other.
+ * The GWART fax machine mascot, drawn as a straight-on front view of the
+ * printed enclosure (53x48 art pixels): a side module with the face, the main
+ * body with the print window and paper slot, sloped bottom corners, and a
+ * stepped pedestal centered under the whole mascot.
  *
- * Usage: put an empty <div id="mascot"> on the page, load this file, then:
+ * Two looks, no color options:
+ *   'retro'     (alias 'pocket') the flat pixel look in the Pocket palette (default)
+ *   'detailed'  (alias 'cream') the new logo look: cream body with a beveled
+ *               edge, charcoal screens and stand, mint glowing eyes
  *
- *     const m = new PixelMascot(document.getElementById('mascot'), { state: 'idle' });
+ * The body never moves. Each state holds its pose and loops a small idle
+ * animation in the eyes and mouth only. Switching states blends the eyes and
+ * mouth from one pose to the other.
+ *
+ *     const m = new PixelMascot(document.getElementById('mascot'), { style: 'cream' });
  *     m.setState('printing');   // 'idle' | 'sleeping' | 'printing' | 'outofpaper'
  *
  * Options:
  *   state          initial state (default 'idle')
- *   colors         { line, fill, dark } hex colors
- *   onStateChange  callback(newState) fired when a transition finishes
+ *   style          'retro' (default) | 'detailed'   ('pocket' / 'cream' also work)
+ *   hat            what sits in the button slot on top of the side module:
+ *                  'none' | 'button' | 'tophat' | 'cowboy' | 'yarmulke' |
+ *                  'sombrero' | 'knight' | 'wizard' | 'propeller' | 'conical' |
+ *                  'santa' | 'crown' | 'party' | 'chef' | 'graduation' |
+ *                  'viking' | 'cap'
+ *                  (default: 'none' for retro, 'button' for detailed)
  *
- * m.setColors({ line, fill, dark }) recolors it at any time.
+ * m.setHat('tophat') swaps the hat at any time.
+ *
+ * ---------------------------------------------------------------------------
+ * PixelLogo — the retro Apple style app logo: the mascot (resting idle face)
+ * with a hard drop shadow on a flat background, with or without the GWART
+ * wordmark, in either look and wearing any hat.
+ *
+ *     const logo = new PixelLogo(document.getElementById('logo'), { style: 'detailed', wordmark: true });
+ *     logo.setStyle('retro');           // 'retro' (Pocket) | 'detailed' (cream)
+ *     logo.setWordmark(false);          // square app-icon layout
+ *     logo.setHat('santa');
+ *     logo.toPNG(16);                   // PNG data URL, 16 screen px per art px
+ *     logo.download('gwart-logo.png', 16);
+ *   onStateChange  callback(newState) fired when a transition finishes
  *
  * Calling setState() mid-transition is safe: the current transition
  * finishes, then it blends on to the latest requested state.
@@ -81,90 +161,334 @@
   'use strict';
 
   var NS = 'http://www.w3.org/2000/svg';
-  var W = 44, H = 31;
-  var DEFAULT_COLORS = { line: '#6bff9c', fill: '#1b2f26', dark: '#0c1511' };
+
+  // ---------- The two looks (fixed palettes) ----------
+  var STYLES = {
+    pocket: {
+      label: 'GWART fax machine mascot',
+      hat: 'none',
+      colors: { line: '#1f1f1f', fill: '#8b956d', dark: '#4d533c', hi: '#c4cfa1' }
+    },
+    cream: {
+      label: 'GWART fax machine mascot',
+      hat: 'button',
+      colors: {
+        outline: '#2a2824', cream: '#ebe2c4', hi: '#f7f0da', shade: '#c9bb92',
+        screen: '#2e2d2a', eye: '#a7f0ae', slot: '#77715f', paper: '#f7f0da',
+        stand: '#4a4741', standHi: '#5c5850', standLine: '#1f1e1b',
+        orange: '#e8892f', orangeHi: '#f6a855'
+      }
+    }
+  };
+
+  // ---------- The button slot: button or a hat ----------
+  // Everything here sits on top of the side module, centered over the eye
+  // screen (x 8.5), with its bottom row at y 15, just above the module's top
+  // edge. Nothing goes right of x 15, so a hat never touches the main body's
+  // outline (x 17). Legend: '#' outline, 'o' / 'O' button body / highlight,
+  // 'h' / 'H' hat body / highlight, 'b' / 'B' hat band / band accent.
+  var HATS = {
+    none:     null,
+    button:   { x: 6, y: 14, rows: ['.####.', '#oOOo#'] },
+    tophat:   { x: 2, y: 6, rows: [
+      '...########...',
+      '...#hhhhhH#...',
+      '...#hhhhhH#...',
+      '...#hhhhhH#...',
+      '...#bbbbbb#...',
+      '...#bBbBbb#...',
+      '...#hhhhhH#...',
+      '.############.',
+      '#hhhhhhhhhhhH#',
+      '.############.'
+    ] },
+    cowboy:   { x: 2, y: 9, rows: [          // dented crown, band, upturned brim
+      '....##..##....',
+      '...#hh##hH#...',
+      '...#hhhhhH#...',
+      '...#bbbbbb#...',
+      '#..#hhhhhH#..#',
+      '#hhhhhhhhhhhH#',
+      '.############.'
+    ] },
+    yarmulke: { x: 5, y: 12, rows: [
+      '..####..',
+      '.#hhhH#.',
+      '#hBhhBh#',
+      '########'
+    ] },
+    sombrero: { x: 2, y: 7, rows: [          // pointed crown, zigzag band, trimmed brim
+      '......##......',
+      '.....#hH#.....',
+      '.....#hH#.....',
+      '....#hhhH#....',
+      '....#bBbB#....',
+      '....#hhhH#....',
+      '.####hhhh####.',
+      '#bBbBbBbBbBbB#',
+      '.############.'
+    ] },
+    knight:   { x: 2, y: 4, rows: [          // great helm: plume, cross-shaped visor, breathing holes
+      '.....bbbB.....',
+      '....bbbBBb....',
+      '.....bbBb.....',
+      '...########...',
+      '..#HhhhhhhH#..',
+      '.#Hhhhhhhhhh#.',
+      '.#H########h#.',
+      '.#Hhhh##hhhh#.',
+      '.#Hhhh##hhhh#.',
+      '.#Hh#hhhh#hh#.',
+      '.#Hhhhhhhhhh#.',
+      '.############.'
+    ] },
+    wizard:   { x: 2, y: 6, rows: [          // pointy cone with stars and a band
+      '......##......',
+      '.....#hH#.....',
+      '.....#hH#.....',
+      '....#hBhH#....',
+      '....#hhhH#....',
+      '...#hhhhBH#...',
+      '...#bbbbbb#...',
+      '.############.',
+      '#hhhhhhhhhhhH#',
+      '.############.'
+    ] },
+    propeller: { x: 3, y: 9, rows: [         // striped beanie with a propeller
+      '.bbbb..BBBB.',
+      '.....##.....',
+      '...######...',
+      '..#hhbbhH#..',
+      '.#hhhbbhhH#.',
+      '#hhhhbbhhhH#',
+      '############'
+    ] },
+    conical:  { x: 2, y: 11, rows: [          // conical rice-field hat (non la), woven seams
+      '......##......',
+      '....##hH##....',
+      '..##hhbhhH##..',
+      '##hhhhbhhhhH##',
+      '##############'
+    ] },
+    santa:    { x: 2, y: 6, rows: [          // floppy tip with a pompom, fur band
+      '..........##..',
+      '.....####bbB#.',
+      '....#hhhH#BB#.',
+      '...#hhhhhH##..',
+      '...#hhhhhhH#..',
+      '..#hhhhhhhhH#.',
+      '.############.',
+      '#bbbbbbbbbbbB#',
+      '#bbBbbbBbbbBb#',
+      '##############'
+    ] },
+    crown:    { x: 3, y: 9, rows: [          // gold crown with jewels
+      '#....##....#',
+      '#H..#hH#..H#',
+      '#hH#hhhH#hH#',
+      '#hhhhhhhhhH#',
+      '#hbhhBBhhbH#',
+      '#hhhhhhhhhH#',
+      '############'
+    ] },
+    party:    { x: 4, y: 5, rows: [          // striped cone with a pompom
+      '....BB....',
+      '...BBBB...',
+      '....##....',
+      '...#hb#...',
+      '...#bh#...',
+      '..#hhbb#..',
+      '..#bbhh#..',
+      '.#hhhbbh#.',
+      '.#bbhhhb#.',
+      '#hhhbbhhh#',
+      '##########'
+    ] },
+    chef:     { x: 3, y: 6, rows: [          // puffy toque with a pleated band
+      '..##.##.##..',
+      '.#hH#hH#hH#.',
+      '#hhhhhhhhhH#',
+      '#hhhhhhhhhH#',
+      '.#hhhhhhhH#.',
+      '..#hhhhhH#..',
+      '..#hhhhhH#..',
+      '..#bbbbbb#..',
+      '..#bBbBbb#..',
+      '..########..'
+    ] },
+    graduation:{ x: 2, y: 9, rows: [          // mortarboard with a tassel
+      '##############',
+      '#hhhhhhhhhhhH#',
+      '##############',
+      '...#hhhhhH#.B.',
+      '...#hhhhhH#.BB',
+      '...#hhhhhH#.BB',
+      '...########...'
+    ] },
+    viking:   { x: 2, y: 8, rows: [          // dome helmet with horns
+      '##..........##',
+      '#B#........#B#',
+      '#BB#.####.#BB#',
+      '.#BB#hhhH#BB#.',
+      '..##hhhhhH##..',
+      '...#hhhhhH#...',
+      '...#bbbbbb#...',
+      '...########...'
+    ] },
+    cap:      { x: 2, y: 8, rows: [          // baseball cap, brim to the left
+      '......BB......',
+      '....######....',
+      '...#hhbbhH#...',
+      '..#hhhbbhhH#..',
+      '..#hhhbbhhH#..',
+      '############..',
+      '#bbbbbbbbbb#..',
+      '############..'
+    ] }
+  };
+  var STYLE_ALIASES = { retro: 'pocket', detailed: 'cream' };
+  function styleKey(name) { return STYLE_ALIASES[name] || (STYLES[name] ? name : 'pocket'); }
+
+  // Retro look: hat parts normally use the Pocket tones (body = dark,
+  // highlight and band = fill, accent = pale). Overrides for parts that would
+  // vanish against the background.
+  var POCKET_HAT_TONES = { graduation: { B: 'line' } };
+
+  var HAT_KEYS = { '#': 'k', o: 'o', O: 'O', h: 'h', H: 'H', b: 'b', B: 'B' };
+
+  // Hat colors in the cream look (the pocket looks use the Pocket palette).
+  var CREAM_HATS = {
+    tophat:   { h: '#3d3c44', H: '#5d5c66', b: '#b8423a', B: '#d9655c' },
+    cowboy:   { h: '#a0693a', H: '#c48a55', b: '#5b3a1e', B: '#7a5230' },
+    yarmulke: { h: '#2f4f8f', H: '#4d6fb0', b: '#e8c25a', B: '#e8c25a' },
+    sombrero: { h: '#e2bf6a', H: '#f2d98e', b: '#c0392b', B: '#2f8f5b' },
+    knight:   { h: '#9aa3ad', H: '#c9d0d8', b: '#c0392b', B: '#e0594a' },
+    wizard:   { h: '#5b3f8f', H: '#7d5fb5', b: '#e8c25a', B: '#f3dc8a' },
+    propeller: { h: '#3a7bd5', H: '#5c9be8', b: '#e8c25a', B: '#e0594a' },
+    conical:  { h: '#d9b86c', H: '#ecd394', b: '#b8954a', B: '#b8954a' },
+    santa:    { h: '#c0392b', H: '#e0594a', b: '#f4f1ea', B: '#d9d4c8' },
+    crown:    { h: '#e8b931', H: '#f6d86b', b: '#c0392b', B: '#3a7bd5' },
+    party:    { h: '#3a7bd5', H: '#5c9be8', b: '#e8c25a', B: '#e0594a' },
+    chef:     { h: '#f4f1ea', H: '#d9d4c8', b: '#d9d4c8', B: '#bdb6a6' },
+    graduation: { h: '#3d3c44', H: '#5d5c66', b: '#3d3c44', B: '#b8862b' },   // darker gold tassel reads on light and dark
+    viking:   { h: '#9aa3ad', H: '#c9d0d8', b: '#7a5230', B: '#efe6cf' },
+    cap:      { h: '#c0392b', H: '#e0594a', b: '#a12e22', B: '#e0594a' }
+  };
+
+  var W = 53, H = 48;
 
   // Legend: '#' line, ':' panel fill, ' ' dark inset, '.' transparent
   var BODY = [
-    '..........................#################.',
-    '.........................#:::::::::::::::::#',
-    '.........................#:::::::::::::::::#',
-    '.........................#:::::::::::::::::#',
-    '.........................#:::::::::::::::::#',
-    '.........................#::             ::#',
-    '.#########################:: ########### ::#',
-    '#::::::::::::::::::::::::#::             ::#',
-    '#:::##################:::#:::::::::::::::::#',
-    '#::#                  #::#:::::::::::::::::#',
-    '#::#                  #::#:::::::::::::::::#',
-    '#::#                  #::#:::::::::::::::::#',
-    '#::#                  #::#:::::::::::::::::#',
-    '#:::##################:::#:::::::::::::::::#',
-    '#::::::::::::::::::::::::#:::::::::::::::::#',
-    '#::::::::::::::::::::::::#:::::::::::::::::#',
-    '#::###:::::::::::::::::::#:::::::::::::::::#',
-    '#::#:#:::::::::::::::::::#:::::::::::::::::#',
-    '#::#:#:::::::::::::::::::#:::::::::::::::::#',
-    '#::###:::::::::::::::::::#:::::::::::::::::#',
-    '#::::::::::::::::::::::::#:::::::::::::::::#',
-    '#::::::::::::::::::::::::#:::::::::::::::::#',
-    '#::::::::::::::::::::::::#:::::::::::::::::#',
-    '#::::::::::::::::::::::::#:::::::::::::::::#',
-    '#::::::::::::::::::::::::#:::::::::::::::::#',
-    '.##########################################.',
-    '...............# ::::::::: #................',
-    '.............##  :::::::::  ##..............',
-    '...........##   :::::::::::   ##............',
-    '..........#    :::::::::::::    #...........',
-    '..........#######################...........'
+    '..................##################################.',
+    '.................#::::::::::::::::::::::::::::::::::#',
+    '.................#::::::::::::::::::::::::::::::::::#',
+    '.................#:::############################:::#',
+    '.................#::#                            #::#',
+    '.................#::# ########################## #::#',
+    '.................#::# #                        # #::#',
+    '.................#::# ########################## #::#',
+    '.................#::#                            #::#',
+    '.................#::#                            #::#',
+    '.................#::#                            #::#',
+    '.................#::#                            #::#',
+    '.................#::#                            #::#',
+    '.................#::#                            #::#',
+    '.................#::#                            #::#',
+    '.................#::#                            #::#',
+    '.#################::#                            #::#',
+    '#::::::::::::::::#::#                            #::#',
+    '#:::##########:::#::#                            #::#',
+    '#::#          #::#::#                            #::#',
+    '#::#          #::#::#                            #::#',
+    '#::#          #::#::#                            #::#',
+    '#::#          #::#::#                            #::#',
+    '#::#          #::#::#                            #::#',
+    '#::#          #::#::#                            #::#',
+    '#:::##########:::#:::############################:::#',
+    '#::::::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#:###::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#:#:#::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#:#:#::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#:###::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#::::::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#::::::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#::::::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#::::::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#::::::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#::::::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '#::::::::::::::::#::::::::::::::::::::::::::::::::::#',
+    '.#:::::::::::::::#:::::::::::::::::::::::::::::::::#.',
+    '..#::::::::::::::#::::::::::::::::::::::::::::::::#..',
+    '...###############################################...',
+    '...............#                     #...............',
+    '.............##:::::::::::::::::::::::##.............',
+    '...........##:::::::::::::::::::::::::::##...........',
+    '.........##:::::::::::::::::::::::::::::::##.........',
+    '.........#:::::::::::::::::::::::::::::::::#.........',
+    '.........#:::::::::::::::::::::::::::::::::#.........',
+    '.........###################################.........'
   ];
 
-  // Eye window: the dark inset of the eye bar. Eye sprites are 18x4 and are
-  // drawn at (EYE_X, EYE_Y); anything shifted outside the window is clipped.
-  var EYE_X = 4, EYE_Y = 9, EYE_W = 18, EYE_H = 4;
+  // Eye window: the side module's screen is 10x6 inside (rows 19-24); its
+  // bottom edge lines up with the print window's. Eye sprites cover the whole
+  // screen (up to 10x6) and are drawn at (EYE_X, EYE_Y). Normally the eyes keep a dark
+  // gap before the outline: anything in the outer column on either side
+  // (EYE_PAD) is clipped. The out-of-paper X eyes are allowed to touch the
+  // outline (EDGE_EYES), so they can shake side to side.
+  var EYE_X = 4, EYE_Y = 19, EYE_W = 10, EYE_H = 6, EYE_PAD = 1;
+  var EDGE_EYES = { outofpaper: true, oopTwitchL: true, oopTwitchR: true };
 
   var EYES = {
     // ---- reference poses ----
-    idle:       ['', '  #  #', '  #  #', ''],                     // resting on the left
-    sleeping:   ['', '   #   #', '  #     #', ''],
-    printing:   ['', '         ##   ##', '          #    #', ''],   // looking up at the slot
+    // Rows are the 6 rows of the screen. 2-row eyes are centered top-to-
+    // bottom (rows 2-3); 3-row eyes sit one pixel from the top (rows 1-3).
+    // Left-to-right they keep their original offsets.
+    idle:       ['', '', '  #  #', '  #  #'],                // resting on the left
+    sleeping:   ['', '', '   #   #', '  #     #'],
+    printing:   ['', '   ##  ##', '    #   #', '    #   #'],   // looking over at the slot
     outofpaper: ['', ' # #  # #', '  #    #', ' # #  # #'],
     // ---- in-betweens ----
-    idleShut:   ['', '', '  #  #', ''],
-    printShut:  ['', '', '         ##   ##', ''],
-    oopTwitchL: [' # #', '  #   # #', ' # #   #', '      # #'],   // left X jumps up a pixel
-    oopTwitchR: ['      # #', ' # #   #', '  #   # #', ' # #']    // right X jumps up a pixel
+    idleShut:   ['', '', '', '  #  #'],
+    printShut:  ['', '', '   ##  ##', ''],
+    oopTwitchL: [' # #', '  #   # #', ' # #   #', '      # #'],  // left X jumps up a pixel
+    oopTwitchR: ['      # #', ' # #   #', '  #   # #', ' # #']   // right X jumps up a pixel
   };
 
-  // Mouth sprites, placed at absolute art coordinates.
+  // Mouth sprites, placed at absolute art coordinates (below the nose vent,
+  // on the side module's panel).
   var MOUTH = {
     // ---- reference poses ----
-    idle:       { x: 3,  y: 21, rows: ['.......#', '########'] },
-    sleeping:   { x: 4,  y: 22, rows: ['##'] },
-    printing:   { x: 18, y: 17, rows: ['.##.', '#  #', '#  #', '#  #', '#  #', '.##.'] },
-    outofpaper: { x: 5,  y: 20, rows: ['..#######', '###     #', '#    ::##', '#####::#.', '.....###.'] },
+    idle:       { x: 3,  y: 34, rows: ['.......#', '########'] },
+    sleeping:   { x: 3,  y: 35, rows: ['##'] },
+    printing:   { x: 11, y: 28, rows: ['.##.', '#  #', '#  #', '#  #', '#  #', '.##.'] },
+    outofpaper: { x: 5,  y: 33, rows: ['..#######', '###     #', '#    ::##', '#####::#.', '.....###.'] },
     // ---- in-betweens ----
-    idle6:      { x: 4,  y: 22, rows: ['######'] },      // shrinking toward the middle,
-    idle4:      { x: 5,  y: 22, rows: ['####'] },        // upturned corner dropped
-    sleepPuff:  { x: 4,  y: 22, rows: ['###'] },
-    printGasp:  { x: 18, y: 18, rows: ['.##.', '#  #', '#  #', '.##.'] }   // closes evenly from top and bottom
+    idle6:      { x: 3,  y: 35, rows: ['######'] },      // shrinking from the right; the left
+    idle4:      { x: 3,  y: 35, rows: ['####'] },        // end stays pinned, upturned corner dropped
+    sleepPuff:  { x: 3,  y: 35, rows: ['###'] },
+    printGasp:  { x: 11, y: 29, rows: ['.##.', '#  #', '#  #', '.##.'] }   // closes evenly from top and bottom
   };
 
-  // The printed page in the tower (printing pose only). `paper` is how far it
-  // has fed out of the slot: 0 = nothing, up to 12 rows = the reference pose.
-  var PAPER = { x: 29, y: 7, rows: [
-    '#:::::::::##',
-    '.#:::::::::#',
-    '.#:###:###:#',
-    '.#:::::::::#',
-    '.#:###:##::#',
-    '.#:::::::::#',
-    '.#::####:::#',
-    '.#:::::::::#',
-    '.#:##::##::#',
-    '.#:::::::::#',
-    '#:::::::::#.',
-    '###########.'
+  // The printed page in the window (printing pose only). It comes out of the
+  // slot's 1-row opening. `paper` is how far it has fed: 0 = nothing, up to
+  // 16 rows = the full page.
+  var PAPER = { x: 23, y: 6, rows: [
+    '#:::::::::::::::::::::##',
+    '.#:::::::::::::::::::::#',
+    '.#:###:#####:####:###::#',
+    '.#:::::::::::::::::::::#',
+    '.#:####:###:######:::::#',
+    '.#:::::::::::::::::::::#',
+    '.#:#####:####:###:####:#',
+    '.#:::::::::::::::::::::#',
+    '.#:###:######:#####::::#',
+    '.#:::::::::::::::::::::#',
+    '.#:####:###:####:###:::#',
+    '.#:::::::::::::::::::::#',
+    '.#:#####:###:###:::::::#',
+    '.#:::::::::::::::::::::#',
+    '#:::::::::::::::::::::#.',
+    '#######################.'
   ] };
 
   var POSE = {
@@ -174,20 +498,11 @@
     outofpaper: { eyes: 'outofpaper', mouth: 'outofpaper', paper: 0 }
   };
 
-  // Where the closed eyes / closed mouth sit for each pose. Transitions slide
-  // these little dashes from one pose's anchor to the other's.
-  var ANCHOR = {
-    idle:       { lx: 6,  rx: 9,  ew: 1, mx: 6,  my: 22 },
-    sleeping:   { lx: 6,  rx: 11, ew: 2, mx: 4,  my: 22 },
-    printing:   { lx: 13, rx: 18, ew: 2, mx: 19, my: 20 },
-    outofpaper: { lx: 5,  rx: 10, ew: 3, mx: 8,  my: 22 }
-  };
-  var SHUT_Y = 11;
 
   function rand(a, b) { return Math.round(a + Math.random() * (b - a)); }
   function pose(s, extra) {
     var o = { eyes: POSE[s].eyes, mouth: POSE[s].mouth, paper: POSE[s].paper,
-              edx: 0, edy: 0, mdx: 0, mdy: 0, dash: null }, k;
+              edx: 0, edy: 0, mdx: 0, mdy: 0, eyeMorph: null, morph: null }, k;
     for (k in extra) o[k] = extra[k];
     return o;
   }
@@ -211,8 +526,8 @@
       } else if (roll < 0.6) {
         e = e.concat(blink, [{ t: 150 }], blink);
       } else {
-        e.push({ edx: 3, t: 50 }, { edx: 6, t: 50 }, { edx: 9, t: rand(900, 1600) },
-               { edx: 6, t: 50 }, { edx: 3, t: 50 }, { edx: 0, t: 220 });
+        e.push({ edx: 1, t: 50 }, { edx: 2, t: 50 }, { edx: 3, t: rand(900, 1600) },
+               { edx: 2, t: 50 }, { edx: 1, t: 50 }, { edx: 0, t: 220 });
         e = e.concat(blink);
       }
       // Mouth track: the smirk slowly shrinks and grows back, like breathing.
@@ -267,51 +582,139 @@
   };
 
   // ---------- Transition between any two states ----------
-  // Eyes and mouth close to small dashes, slide to the new pose's positions,
-  // then open into the new pose. The page feeds in/out while they travel.
-  function transition(from, to, paperNow) {
-    var A = ANCHOR[from], B = ANCHOR[to];
-    var pa = paperNow, pb = POSE[to].paper;
-    var steps = pa !== pb ? 6 : 4;
-    function dash(t, eyesOnly) {
-      var l = function (a, b) { return Math.round(a + (b - a) * t); };
-      return { lx: l(A.lx, B.lx), rx: l(A.rx, B.rx), ew: t < 0.5 ? A.ew : B.ew,
-               mx: l(A.mx, B.mx), my: l(A.my, B.my), mouth: !eyesOnly };
-    }
-    var f = [
-      pose(from, { dash: dash(0, true), t: 80 }),      // eyes shut, mouth still in pose
-      { dash: dash(0), t: 70 }                         // mouth closes
-    ];
+  // Eyes and mouth both morph straight from their current shapes into the new
+  // pose's shapes through in-between shapes, while the page feeds in or out.
+  var MORPH_STEPS = 6;                              // in-between shapes per transition
+  var MORPH_MS = 80;                                // time on each one
+  function transition(from, to, now) {
+    var pa = now.paper, pb = POSE[to].paper;
+    var ma = MOUTH[now.mouth] ? now.mouth : POSE[from].mouth, mb = POSE[to].mouth;
+    var ea = EYES[now.eyes] ? now.eyes : POSE[from].eyes, eb = POSE[to].eyes;
+    var ex = now.edx || 0, ey = now.edy || 0;
+    var steps = pa !== pb ? MORPH_STEPS + 2 : MORPH_STEPS;
+    var f = [];
     for (var i = 1; i <= steps; i++) {
-      var t = i / steps;
-      f.push({ dash: dash(t), paper: Math.round(pa + (pb - pa) * t), t: 60 });
+      var t = i / steps, mt = Math.min(1, i / MORPH_STEPS), mid = mt < 1;
+      f.push({ paper: Math.round(pa + (pb - pa) * t), t: MORPH_MS,
+               mdx: 0, mdy: 0,
+               morph: mid ? { a: ma, b: mb, t: mt } : null, mouth: mid ? ma : mb,
+               eyeMorph: mid ? { a: ea, ax: ex, ay: ey, b: eb, t: mt } : null,
+               eyes: mid ? ea : eb, edx: mid ? ex : 0, edy: mid ? ey : 0 });
     }
-    f.push(pose(to, { dash: dash(1, true), t: 80 }));  // mouth opens into new pose
-    f.push({ dash: null, t: 120 });                    // eyes open
+    f.push(pose(to, { t: MORPH_MS }));                // settle on the new pose
     return f;
   }
 
+  function lerp(p, q, t) { return Math.round(p + (q - p) * t); }
+
+  // Nearest-neighbor resample of a block of rows into w x h. Rows are only
+  // ever dropped, never doubled: if h is taller than the source, the source
+  // keeps its height and sits at the bottom (so a thin line never turns into
+  // a thick block on the way between shapes).
+  function resample(src, w, h) {
+    var sw = src[0].length, sh = src.length, rows = [], useH = Math.min(h, sh), y, x;
+    for (y = 0; y < h - useH; y++) rows.push(new Array(w + 1).join('.'));
+    for (y = 0; y < useH; y++) {
+      var r = '', sy = Math.min(sh - 1, Math.floor(y * sh / useH));
+      for (x = 0; x < w; x++) r += src[sy][Math.min(sw - 1, Math.floor(x * sw / w))];
+      rows.push(r);
+    }
+    return rows;
+  }
+
+  // An in-between mouth. Its left edge and bottom edge ease from mouth a to
+  // mouth b (mouths sit on a baseline, so the bottom stays steady), and the
+  // shape is a resample of a for the first half and of b for the second.
+  function morphMouth(a, b, t) {
+    var A = MOUTH[a], B = MOUTH[b];
+    var aw = A.rows[0].length, ah = A.rows.length, bw = B.rows[0].length, bh = B.rows.length;
+    var w = Math.max(1, lerp(aw, bw, t)), h = Math.max(1, lerp(ah, bh, t));
+    var bottom = lerp(A.y + ah - 1, B.y + bh - 1, t);
+    return { x: lerp(A.x, B.x, t), y: bottom - h + 1, rows: resample(t < 0.5 ? A.rows : B.rows, w, h) };
+  }
+
+  // Split an eye sprite into its left and right eye: lit pixels grouped by
+  // the widest column gap. Each eye is { x, y, rows } in sprite coordinates.
+  function splitEyes(name) {
+    var e = EYES[name], pts = [], y, x;
+    for (y = 0; y < e.length; y++)
+      for (x = 0; x < e[y].length; x++) if (e[y][x] === '#') pts.push([x, y]);
+    var xs = pts.map(function (q) { return q[0]; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; })
+                .sort(function (p, q) { return p - q; });
+    var cut = xs[xs.length - 1] + 1, gap = 0;
+    for (var i = 1; i < xs.length; i++) if (xs[i] - xs[i - 1] > gap) { gap = xs[i] - xs[i - 1]; cut = xs[i]; }
+    return [pts.filter(function (q) { return q[0] < cut; }), pts.filter(function (q) { return q[0] >= cut; })]
+      .map(function (group) {
+        if (!group.length) return null;
+        var x0 = Math.min.apply(null, group.map(function (q) { return q[0]; }));
+        var x1 = Math.max.apply(null, group.map(function (q) { return q[0]; }));
+        var y0 = Math.min.apply(null, group.map(function (q) { return q[1]; }));
+        var y1 = Math.max.apply(null, group.map(function (q) { return q[1]; }));
+        var rows = [];
+        for (y = y0; y <= y1; y++) {
+          var r = '';
+          for (x = x0; x <= x1; x++) r += group.some(function (q) { return q[0] === x && q[1] === y; }) ? '#' : '.';
+          rows.push(r);
+        }
+        return { x: x0, y: y0, rows: rows };
+      });
+  }
+
+  // In-between eyes: each eye slides (by its center) from pose a, with its
+  // offset, to pose b. On the way it squints: pose a's eye gets shorter
+  // through the first half, and pose b's eye grows back to full height
+  // through the second, so thin eyes never get stretched into blocks.
+  // Returns lit pixels as [x, y] in eye-window coordinates.
+  function morphEyes(m) {
+    var A = splitEyes(m.a), B = splitEyes(m.b), t = m.t, out = [];
+    for (var k = 0; k < 2; k++) {
+      var a = A[k] || B[k], b = B[k] || A[k];
+      if (!a || !b) continue;
+      var aw = a.rows[0].length, ah = a.rows.length, bw = b.rows[0].length, bh = b.rows.length;
+      var src = t < 0.5 ? a : b, sw = src.rows[0].length, sh = src.rows.length;
+      var h = t < 0.5 ? Math.max(1, Math.ceil(ah * (1 - 2 * t))) : Math.max(1, Math.ceil(bh * (2 * t - 1)));
+      var rows = resample(src.rows, sw, Math.min(h, sh));
+      var cx = (a.x + m.ax + (aw - 1) / 2) + ((b.x + (bw - 1) / 2) - (a.x + m.ax + (aw - 1) / 2)) * t;
+      var cy = (a.y + m.ay + (ah - 1) / 2) + ((b.y + (bh - 1) / 2) - (a.y + m.ay + (ah - 1) / 2)) * t;
+      var x0 = Math.round(cx - (sw - 1) / 2), y0 = Math.round(cy - (rows.length - 1) / 2);
+      for (var y = 0; y < rows.length; y++)
+        for (var x = 0; x < sw; x++) if (rows[y][x] === '#') out.push([x0 + x, y0 + y]);
+    }
+    return out;
+  }
+
   // ---------- Compositing ----------
-  function compose(p) {
+  // Returns 48 rows of 53 chars. Legend: '#' line, ':' fill, ' ' dark,
+  // '.' transparent; the page uses 'p' (its lines) and 'q' (its paper) and
+  // the mouth uses 'm' (its lines) so a look can color them separately;
+  // the button slot uses 'k' (outline), 'o' / 'O' (button), 'h' 'H' 'b' 'B' (hat).
+  function compose(p, hat) {
     var g = BODY.map(function (r) { return r.split(''); });
     function put(x, y, c) { if (y >= 0 && y < H && x >= 0 && x < W) g[y][x] = c; }
-    function sprite(rows, ox, oy) {
+    function sprite(rows, ox, oy, map) {
       for (var y = 0; y < rows.length; y++)
-        for (var x = 0; x < rows[y].length; x++)
-          if (rows[y][x] !== '.') put(ox + x, oy + y, rows[y][x]);
+        for (var x = 0; x < rows[y].length; x++) {
+          var c = rows[y][x];
+          if (c !== '.') put(ox + x, oy + y, map ? map[c] || c : c);
+        }
     }
+    var em = p.eyeMorph;
+    var pad = (EDGE_EYES[p.eyes] || (em && (EDGE_EYES[em.a] || EDGE_EYES[em.b]))) ? 0 : EYE_PAD;
     function eyePx(x, y) {
-      if (x >= EYE_X && x < EYE_X + EYE_W && y >= EYE_Y && y < EYE_Y + EYE_H) put(x, y, '#');
+      if (x >= EYE_X + pad && x < EYE_X + EYE_W - pad &&
+          y >= EYE_Y && y < EYE_Y + EYE_H) put(x, y, '#');
     }
+
+    var top = HATS[hat];
+    if (top) sprite(top.rows, top.x, top.y, HAT_KEYS);
 
     var PN = PAPER.rows.length;
     if (p.paper > 0) {                           // bottom edge leads out of the slot
-      sprite(PAPER.rows.slice(PN - Math.min(p.paper, PN)), PAPER.x, PAPER.y);
+      sprite(PAPER.rows.slice(PN - Math.min(p.paper, PN)), PAPER.x, PAPER.y, { '#': 'p', ':': 'q' });
     }
 
-    var d = p.dash;
-    if (d) {
-      for (var i = 0; i < d.ew; i++) { eyePx(d.lx + i, SHUT_Y); eyePx(d.rx + i, SHUT_Y); }
+    if (em) {
+      morphEyes(em).forEach(function (q) { eyePx(EYE_X + q[0], EYE_Y + q[1]); });
     } else {
       var e = EYES[p.eyes];
       for (var y = 0; y < e.length; y++)
@@ -319,21 +722,118 @@
           if (e[y][x] === '#') eyePx(EYE_X + x + p.edx, EYE_Y + y + p.edy);
     }
 
-    if (d && d.mouth) {
-      put(d.mx, d.my, '#'); put(d.mx + 1, d.my, '#');
-    } else {
-      var m = MOUTH[p.mouth];
-      sprite(m.rows, m.x + p.mdx, m.y + p.mdy);
-    }
+    var m = p.morph ? morphMouth(p.morph.a, p.morph.b, p.morph.t) : MOUTH[p.mouth];
+    sprite(m.rows, m.x + p.mdx, m.y + p.mdy, { '#': 'm' });
     return g.map(function (r) { return r.join(''); });
+  }
+
+  // ---------- Painting: composed rows -> a color per pixel ----------
+  var STAND_Y = 41;                                     // pedestal starts here
+  var SLOPE_Y = 38;                                     // sloped bottom corners start here
+  var WIN = { x0: 21, x1: 48, y0: 4, y1: 24 };          // inside the print window
+
+  function paintPocket(rows, C, hat) {
+    var map = { '#': C.line, 'p': C.line, 'm': C.line, ':': C.fill, 'q': C.fill, ' ': C.dark,
+                'k': C.line, 'o': C.fill, 'O': C.hi, 'h': C.dark, 'H': C.fill, 'b': C.fill, 'B': C.hi };
+    var over = POCKET_HAT_TONES[hat], k;
+    if (over) for (k in over) map[k] = C[over[k]];
+    var HAT_PART = { h: 1, H: 1, b: 1, B: 1, o: 1, O: 1 };
+    function open(x, y) {                              // touches the background?
+      return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(function (d) {
+        var r = rows[y + d[1]];
+        return !r || r[x + d[0]] === undefined || r[x + d[0]] === '.';
+      });
+    }
+    var out = rows.map(function (r, y) {
+      var band = y >= SLOPE_Y + 1 && y < STAND_Y;      // 1-row shadow band at the bottom (half the detailed look's)
+      return r.split('').map(function (c) {
+        return (band && c === ':') ? C.dark : (map[c] || null);
+      });
+    });
+    // A pale hat detail that isn't fully outlined (a pompom, plume, propeller
+    // blade, cap button) would vanish into the pale background. Any pale hat
+    // patch that touches the background is drawn in the dark tone instead,
+    // the whole patch at once so it doesn't break into a ring.
+    var seen = {};
+    for (var y0 = 0; y0 < rows.length; y0++)
+      for (var x0 = 0; x0 < rows[y0].length; x0++) {
+        var key0 = x0 + ',' + y0;
+        if (seen[key0] || !HAT_PART[rows[y0][x0]] || out[y0][x0] !== C.hi) continue;
+        var patch = [], stack = [[x0, y0]], touches = false;
+        seen[key0] = true;
+        while (stack.length) {
+          var p = stack.pop(), px = p[0], py = p[1];
+          patch.push(p);
+          if (open(px, py)) touches = true;
+          [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+            var nx = px + d[0], ny = py + d[1], k = nx + ',' + ny;
+            if (seen[k] || !rows[ny] || !HAT_PART[rows[ny][nx]] || out[ny][nx] !== C.hi) return;
+            seen[k] = true;
+            stack.push([nx, ny]);
+          });
+        }
+        if (touches) patch.forEach(function (q) { out[q[1]][q[0]] = C.dark; });
+      }
+    return out;
+  }
+
+  function paintCream(rows, C, hat) {
+    var HC = CREAM_HATS[hat] || {};
+    function at(x, y) {
+      var c = (y >= 0 && y < H && x >= 0 && x < W) ? rows[y][x] : '.';
+      return c === 'k' ? '#' : c;                       // hat outline counts as outline for the bevel
+    }
+    var out = [];
+    for (var y = 0; y < H; y++) {
+      var line = [];
+      for (var x = 0; x < W; x++) {
+        var c = rows[y][x], col = null, stand = y >= STAND_Y;
+        if (c === '#') {
+          if (x >= EYE_X && x < EYE_X + EYE_W && y >= EYE_Y && y < EYE_Y + EYE_H) col = C.eye;   // eyes glow
+          else if (x >= WIN.x0 && x <= WIN.x1 && y >= WIN.y0 && y <= WIN.y1) col = C.slot;       // paper slot
+          else col = stand ? C.standLine : C.outline;
+        } else if (c === ' ') col = C.screen;
+        else if (c === 'p' || c === 'm') col = C.outline;   // page + mouth lines: flat, no bevel
+        else if (c === 'q') col = C.paper;
+        else if (c === 'k') col = C.outline;
+        else if (c === 'o') col = C.orange;
+        else if (c === 'O') col = C.orangeHi;
+        else if (c === 'h' || c === 'H' || c === 'b' || c === 'B') col = HC[c];
+        else if (c === ':') {
+          if (stand) col = (at(x, y - 1) === '#' || at(x, y - 1) === ' ') ? C.standHi : C.stand;
+          else if (y >= SLOPE_Y) col = C.shade;                                     // shadow band up to the slope
+          else if (at(x, y - 1) === '#' || at(x - 1, y) === '#') col = C.hi;        // lit top/left edge
+          else if (at(x, y + 1) === '#' || at(x + 1, y) === '#') col = C.shade;     // shaded bottom/right edge
+          else col = C.cream;
+        }
+        line.push(col);
+      }
+      out.push(line);
+    }
+    return out;
+  }
+
+  // Color grid -> SVG <rect> runs.
+  function gridToRects(cols) {
+    var out = '';
+    for (var y = 0; y < cols.length; y++) {
+      var x = 0, row = cols[y];
+      while (x < row.length) {
+        var c = row[x], x0 = x;
+        while (x < row.length && row[x] === c) x++;
+        if (c) out += '<rect x="' + x0 + '" y="' + y + '" width="' + (x - x0) +
+                      '" height="1" fill="' + c + '"/>';
+      }
+    }
+    return out;
   }
 
   // ---------- Component ----------
   function PixelMascot(el, opts) {
     opts = opts || {};
     this.el = el;
-    this.colors = { line: DEFAULT_COLORS.line, fill: DEFAULT_COLORS.fill, dark: DEFAULT_COLORS.dark };
-    if (opts.colors) for (var k in opts.colors) this.colors[k] = opts.colors[k];
+    this.style = styleKey(opts.style);
+    this.hat = (opts.hat in HATS) ? opts.hat : STYLES[this.style].hat;
     this.onStateChange = opts.onStateChange || null;
     this.state = POSE[opts.state] ? opts.state : 'idle';
     this.target = this.state;
@@ -346,7 +846,7 @@
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.setAttribute('shape-rendering', 'crispEdges');
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Computer mascot');
+    svg.setAttribute('aria-label', STYLES[this.style].label);
     svg.style.display = 'block';
     svg.style.width = '100%';
     svg.style.height = 'auto';
@@ -357,6 +857,8 @@
     el.innerHTML = '';
     el.appendChild(svg);
     el.setAttribute('data-state', this.state);
+    el.setAttribute('data-style', this.style);
+    el.setAttribute('data-hat', this.hat);
 
     this.pose = pose(this.state, {});
     this._render();
@@ -364,8 +866,29 @@
   }
 
   PixelMascot.STATES = Object.keys(POSE);
-  /** Art-pixel grid of a state's resting pose (31 strings of 44 chars). */
-  PixelMascot.grid = function (state) { return compose(pose(state, {})); };
+  PixelMascot.STYLES = ['retro', 'detailed'];
+  PixelMascot.HATS = Object.keys(HATS);
+  PixelMascot.WIDTH = W;
+  PixelMascot.HEIGHT = H;
+  /** Art-pixel grid of a state's resting pose (48 strings of 53 chars). */
+  PixelMascot.grid = function (state, style, hat) {
+    if (!(hat in HATS)) hat = STYLES[styleKey(style)].hat;
+    return compose(pose(state, {}), hat);
+  };
+  /** Raw art, sprite and palette data, for porting the mascot to native code. */
+  PixelMascot.DATA = {
+    width: W, height: H,
+    legend: { '#': 'line', ':': 'fill', ' ': 'dark', '.': 'transparent',
+              'p': 'page lines', 'q': 'page paper', 'm': 'mouth lines',
+              'k': 'hat/button outline', 'o': 'button', 'O': 'button highlight',
+              'h': 'hat', 'H': 'hat highlight', 'b': 'hat band', 'B': 'hat band accent' },
+    body: BODY, eyeWindow: { x: EYE_X, y: EYE_Y, w: EYE_W, h: EYE_H, pad: EYE_PAD },
+    edgeEyes: Object.keys(EDGE_EYES), eyes: EYES, mouth: MOUTH, paper: PAPER,
+    hats: HATS, creamHatColors: CREAM_HATS, retroHatToneOverrides: POCKET_HAT_TONES,
+    poses: POSE, morphSteps: MORPH_STEPS, morphMs: MORPH_MS, idleMouthCycle: IDLE_MOUTH,
+    standY: STAND_Y, slopeY: SLOPE_Y, printWindowInside: WIN,
+    styles: STYLES
+  };
 
   PixelMascot.prototype.setState = function (s) {
     if (!POSE[s]) throw new Error('Unknown mascot state: ' + s);
@@ -374,9 +897,11 @@
     this._go();
   };
 
-  /** Change colors at any time: setColors({ line, fill, dark }) — any subset. */
-  PixelMascot.prototype.setColors = function (colors) {
-    for (var k in colors) this.colors[k] = colors[k];
+  /** Put a different hat (or the button, or nothing) in the button slot. */
+  PixelMascot.prototype.setHat = function (hat) {
+    if (!(hat in HATS)) throw new Error('Unknown hat: ' + hat);
+    this.hat = hat;
+    this.el.setAttribute('data-hat', hat);
     this._last = null;
     this._render();
   };
@@ -394,7 +919,7 @@
     this._mouthClock = 0;
     clearTimeout(this._paperTimer);
     this._paperOn = false;
-    var frames = this.reducedMotion ? [pose(to, { t: 10 })] : transition(from, to, this.pose.paper);
+    var frames = this.reducedMotion ? [pose(to, { t: 10 })] : transition(from, to, this.pose);
     this._play(frames, function () {
       self.state = to;
       self._busy = false;
@@ -413,8 +938,8 @@
     this._play(frames, function () { self._idle(); });
   };
 
-  // Printing: the page scrolls down out of the slot, pauses at the reference
-  // pose, disappears, and the next one feeds. Runs alongside the face loop.
+  // Printing: the page scrolls down out of the slot, pauses when complete,
+  // disappears, and the next one feeds. Runs alongside the face loop.
   PixelMascot.prototype._paperLoop = function () {
     var self = this, PN = PAPER.rows.length;
     this._paperOn = true;
@@ -446,112 +971,214 @@
   };
 
   PixelMascot.prototype._render = function () {
-    var rows = compose(this.pose), key = rows.join('\n');
+    var S = STYLES[this.style];
+    var rows = compose(this.pose, this.hat), key = this.hat + rows.join('\n');
     if (key === this._last) return;
     this._last = key;
-    var C = { '#': this.colors.line, ':': this.colors.fill, ' ': this.colors.dark };
-    var out = '';
-    for (var y = 0; y < H; y++) {
-      var x = 0;
-      while (x < W) {
-        var c = rows[y][x], x0 = x;
-        while (x < W && rows[y][x] === c) x++;
-        if (c !== '.') out += '<rect x="' + x0 + '" y="' + y + '" width="' + (x - x0) +
-                              '" height="1" fill="' + C[c] + '"/>';
-      }
-    }
-    this.g.innerHTML = out;
+    var cols = this.style === 'cream' ? paintCream(rows, S.colors, this.hat) : paintPocket(rows, S.colors, this.hat);
+    this.g.innerHTML = gridToRects(cols);
   };
 
+  // =====================================================================
+  // PixelLogo — retro Apple style app logo, in either look
+  // =====================================================================
+  // Background, drop shadow and wordmark colors for each look; the mascot
+  // itself is painted exactly like the animated one.
+  var LOGO_LOOKS = {
+    pocket: { bg: '#c4cfa1', shadow: '#4d533c', text: '#1f1f1f', textShadow: '#4d533c' },
+    cream:  { bg: '#d9ceab', shadow: '#b2a582', text: '#2a2824', textShadow: '#b2a582' }
+  };
+
+  // 5x7 pixel font for the wordmark.
+  var FONT = {
+    G: ['.####', '#....', '#....', '#.###', '#...#', '#...#', '.###.'],
+    W: ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '##.##', '#...#'],
+    A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+    R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+    T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..']
+  };
+
+  // Returns rows of hex colors for the whole logo.
+  function composeLogo(style, wordmark, hat) {
+    var S = STYLES[style], L = LOGO_LOOKS[style], x, y;
+    var rows = compose(pose('idle', {}), hat);
+    var art = style === 'cream' ? paintCream(rows, S.colors, hat) : paintPocket(rows, S.colors, hat);
+    var LW = wordmark ? 76 : 66, LH = wordmark ? 84 : 66;
+    var ox = Math.floor((LW - W - 2) / 2) + 1;
+    var oy = wordmark ? 6 : Math.floor((LH - H - 2) / 2) + 1;
+    var g = [];
+    for (y = 0; y < LH; y++) { g.push([]); for (x = 0; x < LW; x++) g[y].push(L.bg); }
+    function put(px, py, c) { if (py >= 0 && py < LH && px >= 0 && px < LW) g[py][px] = c; }
+    for (y = 0; y < H; y++)                          // hard drop shadow
+      for (x = 0; x < W; x++) {
+        if (!art[y][x]) continue;
+        var hatPx = y < 16 && x < 17;                 // a hat's shadow stops short of the main body
+        if (hatPx && x + 2 > 15) continue;
+        put(ox + x + 2, oy + y + 2, L.shadow);
+      }
+    for (y = 0; y < H; y++)
+      for (x = 0; x < W; x++)
+        if (art[y][x]) put(ox + x, oy + y, art[y][x]);
+
+    if (wordmark) {
+      var word = 'GWART', sc = 2, adv = 6 * sc;
+      var tw = word.length * adv - sc, wx = Math.floor((LW - tw) / 2), wy = oy + H + 6;
+      [[L.textShadow, 1], [L.text, 0]].forEach(function (pass) {
+        for (var i = 0; i < word.length; i++) {
+          var glyph = FONT[word[i]];
+          for (var gy = 0; gy < 7; gy++)
+            for (var gx = 0; gx < 5; gx++)
+              if (glyph[gy][gx] === '#')
+                for (var a = 0; a < sc; a++)
+                  for (var b = 0; b < sc; b++)
+                    put(wx + i * adv + gx * sc + a + pass[1], wy + gy * sc + b + pass[1], pass[0]);
+        }
+      });
+    }
+    return g;
+  }
+
+  function PixelLogo(el, opts) {
+    opts = opts || {};
+    this.el = el;
+    this.style = styleKey(opts.style);
+    this.wordmark = opts.wordmark !== false;
+    this.hat = (opts.hat in HATS) ? opts.hat : STYLES[this.style].hat;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'GWART logo');
+    svg.style.display = 'block';
+    svg.style.width = '100%';
+    svg.style.height = 'auto';
+    this.svg = svg;
+    el.innerHTML = '';
+    el.appendChild(svg);
+    this._render();
+  }
+
+  PixelLogo.COLORS = { retro: LOGO_LOOKS.pocket, detailed: LOGO_LOOKS.cream };
+  /** Rows of hex colors for a logo: grid('detailed', true, 'santa'). */
+  PixelLogo.grid = function (style, wordmark, hat) {
+    var k = styleKey(style);
+    return composeLogo(k, wordmark !== false, (hat in HATS) ? hat : STYLES[k].hat);
+  };
+
+  PixelLogo.prototype.setStyle = function (style) { this.style = styleKey(style); this._render(); };
+  PixelLogo.prototype.setWordmark = function (on) { this.wordmark = !!on; this._render(); };
+  PixelLogo.prototype.setHat = function (hat) {
+    if (!(hat in HATS)) throw new Error('Unknown hat: ' + hat);
+    this.hat = hat;
+    this._render();
+  };
+
+  PixelLogo.prototype._render = function () {
+    var g = composeLogo(this.style, this.wordmark, this.hat);
+    this.svg.setAttribute('viewBox', '0 0 ' + g[0].length + ' ' + g.length);
+    this.svg.innerHTML = gridToRects(g);
+  };
+
+  /** Draws the logo to a new canvas, `scale` screen pixels per art pixel. */
+  PixelLogo.prototype.toCanvas = function (scale) {
+    scale = scale || 16;
+    var g = composeLogo(this.style, this.wordmark, this.hat);
+    var cv = document.createElement('canvas');
+    cv.width = g[0].length * scale;
+    cv.height = g.length * scale;
+    var ctx = cv.getContext('2d');
+    for (var y = 0; y < g.length; y++)
+      for (var x = 0; x < g[y].length; x++) {
+        ctx.fillStyle = g[y][x];
+        ctx.fillRect(x * scale, y * scale, scale, scale);
+      }
+    return cv;
+  };
+
+  PixelLogo.prototype.toPNG = function (scale) { return this.toCanvas(scale).toDataURL('image/png'); };
+
+  PixelLogo.prototype.download = function (filename, scale) {
+    var a = document.createElement('a');
+    a.href = this.toPNG(scale);
+    a.download = filename || ('gwart-' + (this.style === 'cream' ? 'detailed' : 'retro') + '-' +
+                              (this.wordmark ? 'logo' : 'app-icon') + '.png');
+    document.body.appendChild(a);
+    a.click();
+    a.parentNode.removeChild(a);
+  };
+
+  global.PixelLogo = PixelLogo;
   global.PixelMascot = PixelMascot;
 })(typeof window !== 'undefined' ? window : this);
+
 </script>
 <script>
-  var NAMES = { idle: 'Idle', sleeping: 'Sleeping', printing: 'Printing', outofpaper: 'Out of Paper' };
-  var label = document.getElementById('label');
-  var controls = document.getElementById('controls');
-  var buttons = {};
-
-  var mascots = [];
-  var hero = new PixelMascot(document.getElementById('hero'), {
-    state: 'idle',
-    onStateChange: function (s) { label.textContent = NAMES[s]; }
+(function () {
+  var status = document.getElementById('status');
+  var pocket = new PixelMascot(document.getElementById('pocket'), {
+    style: 'retro',
+    onStateChange: function (s) { status.textContent = 'now: ' + s; }
   });
+  var cream = new PixelMascot(document.getElementById('cream'), { style: 'detailed' });
+  status.textContent = 'now: idle';
 
-  mascots.push(hero);
-
-  function select(s) {
-    hero.setState(s);
-    for (var k in buttons) buttons[k].setAttribute('aria-pressed', k === s ? 'true' : 'false');
-  }
-
+  var box = document.getElementById('states');
   PixelMascot.STATES.forEach(function (s) {
     var b = document.createElement('button');
-    b.textContent = NAMES[s];
-    b.setAttribute('aria-pressed', s === 'idle' ? 'true' : 'false');
-    b.addEventListener('click', function () { document.getElementById('tour').checked = false; stopTour(); select(s); });
-    controls.appendChild(b);
-    buttons[s] = b;
-
-    var cell = document.createElement('div');
-    cell.className = 'cell';
-    var holder = document.createElement('div');
-    cell.appendChild(holder);
-    cell.appendChild(document.createTextNode(NAMES[s]));
-    document.getElementById('grid').appendChild(cell);
-    mascots.push(new PixelMascot(holder, { state: s }));
+    b.textContent = s;
+    b.setAttribute('aria-pressed', s === 'idle');
+    b.onclick = function () {
+      box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      pocket.setState(s);
+      cream.setState(s);
+    };
+    box.appendChild(b);
   });
 
-  // ----- Color switch -----
-  var PRESETS = [
-    ['Green', '#6bff9c'], ['Amber', '#ffb000'], ['White', '#f2f2f2'], ['Cyan', '#5ce1ff'],
-    ['Pink', '#ff7ac8'], ['Red', '#ff5a4f'], ['Purple', '#b18cff']
-  ];
-  var BG = [11, 15, 13];
-  function mix(hex, amt) {   // blend the line color into the dark background
-    var out = '#';
-    for (var i = 0; i < 3; i++) {
-      var c = parseInt(hex.substr(1 + i * 2, 2), 16);
-      out += ('0' + Math.round(c * amt + BG[i] * (1 - amt)).toString(16)).slice(-2);
-    }
-    return out;
+  // ---- logo + name, and the square app icon (each with its own look) ----
+  var logoWord = new PixelLogo(document.getElementById('logoWord'), { style: 'retro', wordmark: true, hat: 'none' });
+  var logoIcon = new PixelLogo(document.getElementById('logoIcon'), { style: 'retro', wordmark: false, hat: 'none' });
+  var sizes = document.getElementById('iconSizes');
+  function refreshSizes() {
+    var src = logoIcon.toPNG(8);
+    sizes.innerHTML = '';
+    [120, 60, 40].forEach(function (px) {
+      var f = document.createElement('figure'), im = new Image();
+      im.src = src; im.width = px; im.height = px; im.alt = 'App icon at ' + px + ' pt';
+      f.appendChild(im); f.appendChild(document.createTextNode(px + ' pt'));
+      sizes.appendChild(f);
+    });
   }
-  var colorsEl = document.getElementById('colors'), swatches = [];
-  var picker = document.createElement('input');
-  picker.type = 'color'; picker.value = PRESETS[0][1];
-  picker.setAttribute('aria-label', 'Custom color');
-  function setColor(hex) {
-    hex = hex.toLowerCase();
-    // The original green keeps its exact traced shades; other colors derive theirs.
-    var c = hex === '#6bff9c' ? { line: hex, fill: '#1b2f26', dark: '#0c1511' }
-                              : { line: hex, fill: mix(hex, 0.14), dark: mix(hex, 0.04) };
-    mascots.forEach(function (m) { m.setColors(c); });
-    document.documentElement.style.setProperty('--line', hex);
-    document.documentElement.style.setProperty('--dim', mix(hex, 0.45));
-    swatches.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.hex === hex ? 'true' : 'false'); });
-    picker.value = hex;
-  }
-  PRESETS.forEach(function (p) {
+  refreshSizes();
+  document.querySelectorAll('[data-look-for]').forEach(function (group) {
+    var target = group.getAttribute('data-look-for') === 'word' ? logoWord : logoIcon;
+    group.querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        group.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        target.setStyle(b.getAttribute('data-look'));
+        if (target === logoIcon) refreshSizes();
+      };
+    });
+  });
+  document.getElementById('wordDl16').onclick = function () { logoWord.download(null, 16); };
+  document.getElementById('wordDl32').onclick = function () { logoWord.download(null, 32); };
+  document.getElementById('iconDl16').onclick = function () { logoIcon.download(null, 16); };
+  document.getElementById('iconDl32').onclick = function () { logoIcon.download(null, 32); };
+
+  var hatBox = document.getElementById('hats');
+  var all = [pocket, cream];
+  PixelMascot.HATS.forEach(function (h) {
     var b = document.createElement('button');
-    b.className = 'swatch'; b.dataset.hex = p[1];
-    b.style.background = p[1]; b.title = p[0]; b.setAttribute('aria-label', p[0]);
-    b.setAttribute('aria-pressed', p[1] === PRESETS[0][1] ? 'true' : 'false');
-    b.addEventListener('click', function () { setColor(p[1]); });
-    colorsEl.appendChild(b); swatches.push(b);
+    b.textContent = h;
+    b.onclick = function () {
+      hatBox.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      all.forEach(function (m) { m.setHat(h); });
+      logoWord.setHat(h);
+      logoIcon.setHat(h);
+      refreshSizes();
+    };
+    hatBox.appendChild(b);
   });
-  picker.addEventListener('input', function () { setColor(picker.value); });
-  colorsEl.appendChild(picker);
-
-  var tourTimer = null;
-  function stopTour() { clearInterval(tourTimer); tourTimer = null; }
-  document.getElementById('tour').addEventListener('change', function (e) {
-    stopTour();
-    if (!e.target.checked) return;
-    tourTimer = setInterval(function () {
-      var order = PixelMascot.STATES, i = order.indexOf(hero.target);
-      select(order[(i + 1) % order.length]);
-    }, 4500);
-  });
+})();
 </script>
 </body>
 </html>
