@@ -173,7 +173,7 @@
       label: 'GWART fax machine mascot',
       hat: 'button',
       colors: {
-        outline: '#2a2824', cream: '#ebe2c4', hi: '#f7f0da', shade: '#c9bb92',
+        outline: '#2a2824', cream: '#ebe2c4', hi: '#f7f0da', shade: '#c9bb92', softShade: '#dcd2b1',
         screen: '#2e2d2a', eye: '#a7f0ae', slot: '#77715f', paper: '#f7f0da',
         stand: '#4a4741', standHi: '#5c5850', standLine: '#1f1e1b',
         orange: '#e8892f', orangeHi: '#f6a855'
@@ -729,6 +729,7 @@
 
   // ---------- Painting: composed rows -> a color per pixel ----------
   var STAND_Y = 41;                                     // pedestal starts here
+  var NOSE = { x: 2, y: 27, w: 3, h: 4 };               // the small recessed box under the eye screen
   var SLOPE_Y = 38;                                     // sloped bottom corners start here
   var WIN = { x0: 21, x1: 48, y0: 4, y1: 24 };          // inside the print window
 
@@ -777,6 +778,21 @@
     return out;
   }
 
+  // The nose box is a recess on the real enclosure. In the detailed look it
+  // casts a soft 1-px shadow to the bottom right (the box shifted +1, +1);
+  // its inside and the panel right around it are plain body color.
+  // Returns 'cast', 'plain', or null when the pixel isn't part of it.
+  function inNose(x, y) {
+    return x >= NOSE.x && x < NOSE.x + NOSE.w && y >= NOSE.y && y < NOSE.y + NOSE.h;
+  }
+  function noseTone(x, y) {
+    var inBox = x >= NOSE.x && x < NOSE.x + NOSE.w && y >= NOSE.y && y < NOSE.y + NOSE.h;
+    if (inBox) return 'plain';                                                   // inside: plain body color
+    if (x >= NOSE.x + 1 && x < NOSE.x + NOSE.w + 1 && y >= NOSE.y + 1 && y < NOSE.y + NOSE.h + 1) return 'cast';
+    if (x >= NOSE.x - 1 && x <= NOSE.x + NOSE.w && y >= NOSE.y - 1 && y <= NOSE.y + NOSE.h) return 'plain';
+    return null;
+  }
+
   function paintCream(rows, C, hat) {
     var HC = CREAM_HATS[hat] || {};
     function at(x, y) {
@@ -802,6 +818,11 @@
         else if (c === ':') {
           if (stand) col = (at(x, y - 1) === '#' || at(x, y - 1) === ' ') ? C.standHi : C.stand;
           else if (y >= SLOPE_Y) col = C.shade;                                     // shadow band up to the slope
+          else if (noseTone(x, y) === 'cast') col = C.softShade;
+          else if (noseTone(x, y) === 'plain') {                                    // bevel from the body's own edges only
+            var edge = function (ex, ey) { return at(ex, ey) === '#' && !inNose(ex, ey); };
+            col = (edge(x, y - 1) || edge(x - 1, y)) ? C.hi : (edge(x, y + 1) || edge(x + 1, y)) ? C.shade : C.cream;
+          }
           else if (at(x, y - 1) === '#' || at(x - 1, y) === '#') col = C.hi;        // lit top/left edge
           else if (at(x, y + 1) === '#' || at(x + 1, y) === '#') col = C.shade;     // shaded bottom/right edge
           else col = C.cream;
@@ -886,7 +907,7 @@
     edgeEyes: Object.keys(EDGE_EYES), eyes: EYES, mouth: MOUTH, paper: PAPER,
     hats: HATS, creamHatColors: CREAM_HATS, retroHatToneOverrides: POCKET_HAT_TONES,
     poses: POSE, morphSteps: MORPH_STEPS, morphMs: MORPH_MS, idleMouthCycle: IDLE_MOUTH,
-    standY: STAND_Y, slopeY: SLOPE_Y, printWindowInside: WIN,
+    standY: STAND_Y, slopeY: SLOPE_Y, nose: NOSE, printWindowInside: WIN,
     styles: STYLES
   };
 
